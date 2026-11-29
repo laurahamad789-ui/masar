@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مسار — خطط لرحلتك في السعودية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <strong data-i18n="brand">مسار</strong>
+      <small data-i18n="tagline">خطط لرحلتك في السعودية</small>
+    </div>
+    <div class="row">
+      <button type="button" id="lang-toggle">English</button>
+      <small id="greeting" hidden></small>
+      <a id="signout" href="login.html" class="btn-link" data-i18n="signout">خروج</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="box">
+      <div class="row">
+        <div>
+          <label for="region-select" data-i18n="plan.region">المنطقة</label>
+          <select id="region-select"></select>
+        </div>
+        <div>
+          <label for="budget-input" data-i18n="plan.budget">الميزانية (ريال)</label>
+          <input id="budget-input" type="text" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="days-input" data-i18n="plan.days">عدد الأيام</label>
+          <input id="days-input" type="text" inputmode="numeric" />
+        </div>
+        <div>
+          <label for="travelers-input" data-i18n="plan.travelers">عدد المسافرين</label>
+          <input id="travelers-input" type="text" inputmode="numeric" />
+        </div>
+      </div>
+      <button type="button" id="rebuild-btn" data-i18n="plan.submit">تحديث الخطة</button>
+    </section>
+
+    <section id="result" class="box"></section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <small data-i18n="footer.follow">تابع مسار:</small>
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer" data-i18n="social.x">إكس</a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" data-i18n="social.instagram">إنستغرام</a>
+      <a href="https://www.snapchat.com" target="_blank" rel="noopener noreferrer" data-i18n="social.snapchat">سناب شات</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="trip.js"></script>
+  <script src="result.js"></script>
+</body>
+</html>

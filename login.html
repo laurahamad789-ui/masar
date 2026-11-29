@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مسار — تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <strong data-i18n="brand">مسار</strong>
+      <small data-i18n="tagline">خطط لرحلتك في السعودية</small>
+    </div>
+    <div class="row">
+      <button type="button" id="lang-toggle">English</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="login-wrap">
+      <img class="login-img" src="login.png" alt="Saudi Arabia" />
+
+      <div class="box login-card">
+        <strong class="card-brand" data-i18n="brand">مسار</strong>
+        <h1 data-i18n="login.title">تسجيل الدخول</h1>
+        <p data-i18n="login.sub">أدخل اسم المستخدم وكلمة المرور للمتابعة.</p>
+        <form id="login-form">
+          <label for="username" data-i18n="login.username">اسم المستخدم</label>
+          <input id="username" type="text" autocomplete="username" />
+          <label for="password" data-i18n="login.password">كلمة المرور</label>
+          <input id="password" type="password" autocomplete="current-password" />
+          <button type="submit" data-i18n="login.submit">دخول</button>
+          <p id="login-error" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    window.onload = function () {
+      Masar.init();
+      document.getElementById("login-form").onsubmit = function () {
+        var u = document.getElementById("username").value.trim();
+        var p = document.getElementById("password").value;
+        var err = document.getElementById("login-error");
+        if (!u || !p) {
+          err.textContent = Masar.t("login.error");
+          err.hidden = false;
+          return false;
+        }
+        err.hidden = true;
+        window.location.href = "MASAR.html?user=" + encodeURIComponent(u);
+        return false;
+      };
+    };
+  </script>
+</body>
+</html>
